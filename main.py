@@ -10,10 +10,7 @@ from plotly.subplots import make_subplots
 
 INFINITO = float("inf")
 
-
-# ---------------------------------------------------------------------------
 # Utilitários
-# ---------------------------------------------------------------------------
 
 class Formatador:
     """Formatação de números no padrão brasileiro."""
@@ -58,9 +55,7 @@ class ServicoIrradiancia:
             return None
 
 
-# ---------------------------------------------------------------------------
 # Modelos de dados
-# ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class ParametrosSistema:
@@ -145,9 +140,7 @@ class ResultadoAnalise:
         return next(c for c in self.cenarios_retorno if c.cenario == "Moderado")
 
 
-# ---------------------------------------------------------------------------
 # Cálculos
-# ---------------------------------------------------------------------------
 
 class CalculadoraSolar:
     """Calcula investimento, energia gerada e retorno financeiro."""
@@ -243,9 +236,7 @@ class CalculadoraSolar:
         )
 
 
-# ---------------------------------------------------------------------------
 # Gráficos
-# ---------------------------------------------------------------------------
 
 class GeradorGraficos:
     """Constrói as figuras Plotly a partir do resultado da análise."""
@@ -313,10 +304,7 @@ class GeradorGraficos:
             template=self.TEMPLATE, hovermode="x unified")
         return fig
 
-
-# ---------------------------------------------------------------------------
 # Interface
-# ---------------------------------------------------------------------------
 
 class AplicativoSolar:
     """Interface Streamlit: lê os dados, chama a calculadora e exibe os resultados."""
@@ -384,7 +372,6 @@ class AplicativoSolar:
             reajuste=reajuste, vida_util=int(vida_util))
         return sistema, projecao
 
-    # --- blocos da página -------------------------------------------------
 
     def _exibir_alerta(self, res: ResultadoAnalise) -> None:
         valor = self.fmt.brl(res.valor_investimento)
@@ -435,7 +422,7 @@ class AplicativoSolar:
         st.dataframe(df, hide_index=True, width="stretch")
         st.plotly_chart(self.graficos.retorno(res.cenarios_retorno), width="stretch")
 
-    # --- execução ---------------------------------------------------------
+    # execução 
 
     def executar(self) -> None:
         st.set_page_config(page_title="Análise de Energia Solar",
